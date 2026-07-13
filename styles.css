@@ -1,0 +1,1066 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #d32f2f;
+    --red-deep: #a31515;
+    --pink: #ffd6e0;
+    --pastel-blue: #b8dcff;
+    --soft-white: #fff8f5;
+    --cream: #fff4e8;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+html {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+body {
+    width: 100%;
+    max-width: 430px;
+    font-family: 'Poppins', sans-serif;
+    background: var(--red);
+    color: #2c2c2c;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* ============ SCREENS ============ */
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============ POLAROID BASE ============ */
+.polaroid {
+    background: #fff;
+    padding: 14px 14px 50px;
+    box-shadow: var(--shadow);
+    display: inline-block;
+    position: relative;
+    border-radius: 4px;
+}
+
+.polaroid img {
+    display: block;
+    width: 280px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.polaroid.mini img {
+    width: 150px;
+    height: 150px;
+}
+
+.polaroid p,
+.polaroid-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    text-align: center;
+    margin-top: 10px;
+    color: #444;
+}
+
+.tilt-left {
+    transform: rotate(-4deg);
+}
+
+.tilt-right {
+    transform: rotate(4deg);
+}
+
+.sticker {
+    position: absolute;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+}
+
+.sticker.teddy {
+    top: -18px;
+    right: -18px;
+    transform: rotate(15deg);
+}
+
+.sticker.heart-sticker {
+    bottom: 30px;
+    left: -15px;
+    font-size: 2rem;
+}
+
+/* ============ FIREWORKS CANVAS ============ */
+#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============ SCREEN 1: PASSCODE ============ */
+#screen-1 {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    align-items: center;
+    justify-content: center;
+}
+
+.passcode-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.polaroid-wrap {
+    animation: floatY 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-3deg);
+    }
+}
+
+.keypad-section {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    padding: 35px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.keypad-title {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.passcode-display {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    transition: all 0.3s ease;
+}
+
+.dot.filled {
+    background: #fff;
+    transform: scale(1.15);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.key {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.key:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key.special {
+    color: var(--pink);
+}
+
+.hint {
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.error-msg {
+    color: #ffd6e0;
+    text-align: center;
+    margin-top: 8px;
+    height: 18px;
+    font-size: 0.85rem;
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    75% {
+        transform: translateX(8px);
+    }
+}
+
+/* ============ SCREEN 2: CAMERA ============ */
+#screen-2 {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.transition-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    animation: fadeOutText 3s ease forwards;
+}
+
+.transition-text span {
+    font-size: 2rem;
+}
+
+@keyframes fadeOutText {
+    0% {
+        opacity: 0;
+    }
+
+    20%,
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.camera-ui {
+    opacity: 0;
+    animation: fadeInDelay 0.8s ease 3s forwards;
+    text-align: center;
+}
+
+@keyframes fadeInDelay {
+    to {
+        opacity: 1;
+    }
+}
+
+.camera-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+    transition: transform 1.6s cubic-bezier(0.4, 1.4, 0.5, 1);
+}
+
+.camera-wrap.ejected {
+    transform: translateY(130px) scale(0.85);
+}
+
+.camera-body {
+    width: 320px;
+    height: 270px;
+    background: linear-gradient(180deg, #b8dcff 0%, #8fc3f0 100%);
+    border-radius: 24px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+}
+
+.camera-top-slot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 14px;
+    background: #2c2c2c;
+    border-radius: 0 0 8px 8px;
+}
+
+.lens-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    position: relative;
+}
+
+.lens-outer {
+    width: 130px;
+    height: 130px;
+    background: #2c2c2c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #fff;
+}
+
+.lens-inner {
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at 35% 35%, #444 0%, #111 80%);
+    border-radius: 50%;
+    position: relative;
+    border: 3px solid #555;
+}
+
+.lens-glare {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    width: 25px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.flash-bulb {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.camera-stripe {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--red);
+}
+
+.shutter-btn {
+    position: absolute;
+    bottom: 18px;
+    right: 25px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 3px solid #fff;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.polaroid-output {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 10px 10px 35px;
+    box-shadow: var(--shadow);
+    z-index: -1;
+    opacity: 0;
+}
+
+.polaroid-output img {
+    width: 220px;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-output p {
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1.2rem;
+}
+
+.polaroid-output.eject {
+    animation: ejectPhoto 1.6s cubic-bezier(0.4, 1.4, 0.5, 1) forwards;
+    z-index: 5;
+}
+
+@keyframes ejectPhoto {
+    0% {
+        top: 0;
+        opacity: 0;
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        top: -300px;
+        opacity: 1;
+        transform: translateX(-50%) rotate(-5deg);
+    }
+}
+
+.cta-btn {
+    background: #fff;
+    color: var(--red);
+    border: none;
+    padding: 14px 38px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.reveal-section {
+    margin-top: 30px;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 1.6s cubic-bezier(0.4, 1.4, 0.5, 1);
+    transform: translateY(0);
+}
+
+.reveal-section.show {
+    opacity: 1;
+    transform: translateY(130px);
+}
+
+.reveal-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+/* ============ SCREEN 3: HUB ============ */
+#screen-3 {
+    background: linear-gradient(135deg, #fff8f5 0%, #ffd6e0 100%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.hub-container {
+    text-align: center;
+    max-width: 1000px;
+}
+
+.hub-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+
+.hub-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+.gift-grid {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.gift-card {
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    text-align: center;
+}
+
+.gift-card:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+.gift-card:hover .gift-icon {
+    background: #007ba7;
+    box-shadow: 0 15px 35px rgba(0, 123, 167, 0.6);
+}
+
+.gift-card:hover .note-icon {
+    color: #fff;
+}
+
+.gift-icon {
+    width: 160px;
+    height: 160px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 12px 30px rgba(211, 47, 47, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    position: relative;
+    font-size: 5rem;
+    transition: all 0.4s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 110px;
+    height: 75px;
+}
+
+.env-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #ffb8c8 0%, #ff8aa3 100%);
+    border-radius: 6px;
+}
+
+.env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 55px solid transparent;
+    border-right: 55px solid transparent;
+    border-top: 40px solid #ff8aa3;
+    z-index: 2;
+}
+
+.env-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    color: var(--red);
+    font-size: 2rem;
+    z-index: 3;
+}
+
+.mini-cam {
+    width: 110px;
+    height: 80px;
+    background: #ffb8c8;
+    border-radius: 12px;
+    position: relative;
+}
+
+.mini-cam-lens {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    background: #2c2c2c;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+
+.mini-cam-flash {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 14px;
+    height: 10px;
+    background: #fff;
+    border-radius: 3px;
+}
+
+.note-icon {
+    color: #2c2c2c;
+    transition: color 0.4s ease;
+}
+
+.gift-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.hub-hint {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #888;
+    margin-top: 20px;
+}
+
+/* ============ BACK BUTTON ============ */
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: #fff;
+    color: var(--red);
+    border: 2px solid var(--red);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* ============ SCREEN 4: LETTER ============ */
+#screen-4 {
+    background: linear-gradient(180deg, #fff8f5 0%, #ffe4e1 100%);
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.letter-container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.cursive-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: var(--red);
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.scattered-polaroids {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.envelope-stage {
+    perspective: 1500px;
+    margin: 30px auto;
+}
+
+.big-envelope {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.letter-paper {
+    background: #fffbf3;
+    background-image: repeating-linear-gradient(transparent, transparent 32px, #f0e0d0 32px, #f0e0d0 33px);
+    padding: 50px 45px;
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    text-align: left;
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    line-height: 1.9;
+    color: #3a2a1f;
+    animation: letterRise 1s ease;
+}
+
+@keyframes letterRise {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.letter-greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--red);
+    margin-bottom: 12px;
+}
+
+.letter-paper p {
+    margin-bottom: 14px;
+}
+
+.bday-block {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(211, 47, 47, 0.06);
+    border-radius: 12px;
+}
+
+.bday-block h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--red);
+}
+
+.bday-block h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: var(--red);
+}
+
+.signoff {
+    text-align: right;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* ============ SCREEN 5: GALLERY ============ */
+#screen-5 {
+    background: linear-gradient(135deg, #b8dcff 0%, #ffd6e0 100%);
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.gallery-container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+}
+
+.gallery-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--red);
+    margin-bottom: 30px;
+}
+
+.deco-star {
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    font-size: 3rem;
+    color: #ffd700;
+    animation: spin 8s linear infinite;
+}
+
+.deco-kitty {
+    position: absolute;
+    top: 30px;
+    right: 12%;
+    font-size: 3rem;
+    animation: floatY 3s ease-in-out infinite;
+}
+
+.gallery-stage {
+    position: relative;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-track {
+    position: relative;
+    width: 320px;
+    height: 380px;
+}
+
+.gallery-item {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0.7) rotate(-8deg);
+    opacity: 0;
+    transition: all 0.6s ease;
+}
+
+.gallery-item.active {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) rotate(-3deg);
+    z-index: 5;
+}
+
+.nav-arrow {
+    background: #fff;
+    color: var(--red);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+    z-index: 10;
+}
+
+.nav-arrow:hover {
+    transform: scale(1.1);
+}
+
+.nav-arrow.left {
+    margin-right: 20px;
+}
+
+.nav-arrow.right {
+    margin-left: 20px;
+}
+
+/* ============ SCREEN 6: MUSIC ============ */
+#screen-6 {
+    background: linear-gradient(135deg, var(--red) 0%, #2c2c2c 100%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px;
+}
+
+.music-container {
+    text-align: center;
+    color: #fff;
+}
+
+.music-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    margin-bottom: 30px;
+}
+
+.cd-wrap {
+    margin: 20px auto 30px;
+    perspective: 1000px;
+}
+
+.cd {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center, #2c2c2c 0%, #2c2c2c 18%, transparent 18.5%),
+        repeating-radial-gradient(circle, #1a1a1a, #2a2a2a 2px, #1a1a1a 4px),
+        conic-gradient(from 0deg, #444, #888, #444, #888, #444);
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.cd.playing {
+    animation-play-state: running;
+}
+
+.cd-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px;
+    height: 110px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+}
+
+.cd-hole {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background: #2c2c2c;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.track-info {
+    margin: 10px 0 25px;
+}
+
+.track-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #fff;
+}
+
+.track-artist {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.play-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--red);
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width: 0px) {
+    .passcode-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .polaroid img {
+        width: 220px;
+        height: 240px;
+    }
+
+    .key {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+    }
+
+    .hub-title,
+    .gallery-title,
+    .music-title {
+        font-size: 3rem;
+    }
+
+    .cursive-heading {
+        font-size: 2.3rem;
+    }
+
+    .gift-icon {
+        width: 130px;
+        height: 130px;
+    }
+
+    .gift-grid {
+        gap: 25px;
+    }
+
+    .cd {
+        width: 220px;
+        height: 220px;
+    }
+
+    .letter-paper {
+        padding: 30px 22px;
+        font-size: 1.15rem;
+    }
+
+    .transition-text {
+        font-size: 1.6rem;
+        padding: 0 20px;
+    }
+
+    .transition-text span {
+        font-size: 1.3rem;
+    }
+}

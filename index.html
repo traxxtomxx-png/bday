@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Gift For You 💖</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ============ SCREEN 1: PASSCODE LOCK ============ -->
+    <section id="screen-1" class="screen active">
+        <div class="passcode-container">
+            <div class="polaroid-wrap">
+                <div class="polaroid tilt-left">
+                    <!-- 🔁 Replace with your own image -->
+                    <img src="images/img1.jpg" alt="Polaroid">
+                    <p class="polaroid-caption">my love 💕</p>
+                    <span class="sticker teddy">🧸</span>
+                    <span class="sticker heart-sticker">❤️</span>
+                </div>
+            </div>
+
+            <div class="keypad-section">
+                <h2 class="keypad-title">Enter a passcode</h2>
+                <div class="passcode-display">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="keypad">
+                    <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+                    <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+                    <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+                    <button class="key special">*</button>
+                    <button class="key">0</button>
+                    <button class="key special">#</button>
+                </div>
+                <p class="hint">Hint - its a four code</p>
+                <p class="error-msg" id="errorMsg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCREEN 2: CAMERA INTERACTION ============ -->
+    <section id="screen-2" class="screen">
+        <div class="transition-text" id="transitionText">
+            <h1>Wow, that looks good on you.<br /><span>Now get ready to take a picture!!</span></h1>
+        </div>
+
+        <div class="camera-ui" id="cameraUI">
+            <div class="camera-wrap">
+                <div class="camera-body">
+                    <div class="camera-top-slot"></div>
+                    <div class="lens-area">
+                        <div class="lens-outer">
+                            <div class="lens-inner">
+                                <div class="lens-glare"></div>
+                            </div>
+                        </div>
+                        <div class="flash-bulb"></div>
+                    </div>
+                    <div class="camera-stripe"></div>
+                    <button class="shutter-btn">●</button>
+                </div>
+                <div class="polaroid-output" id="polaroidOutput">
+                    <!-- 🔁 Replace with your own photo -->
+                    <img src="images/img2.jpg" alt="Surprise">
+                    <p>you ✨</p>
+                </div>
+            </div>
+
+            <button class="cta-btn" id="seePicBtn">see the picture 📸</button>
+
+            <div class="reveal-section" id="revealSection">
+                <p class="reveal-text">who is this beautiful 💖</p>
+                <button class="cta-btn next-btn" id="nextBtn">NEXT →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCREEN 3: GIFT HUB ============ -->
+    <section id="screen-3" class="screen">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="hub-container" style="position: relative; z-index: 1;">
+            <h1 class="hub-title">Gifts for you</h1>
+            <p class="hub-subtitle">a little something I made just for you 💝</p>
+
+            <div class="gift-grid">
+                <div class="gift-card" data-target="screen-4">
+                    <div class="gift-icon envelope-icon">
+                        <div class="envelope">
+                            <div class="env-flap"></div>
+                            <div class="env-body"></div>
+                            <div class="env-heart">♥</div>
+                        </div>
+                    </div>
+                    <p class="gift-label">Love Letter</p>
+                </div>
+
+                <div class="gift-card" data-target="screen-5">
+                    <div class="gift-icon cam-icon">
+                        <div class="mini-cam">
+                            <div class="mini-cam-lens"></div>
+                            <div class="mini-cam-flash"></div>
+                        </div>
+                    </div>
+                    <p class="gift-label">Photo Memories</p>
+                </div>
+
+                <div class="gift-card" data-target="screen-6">
+                    <div class="gift-icon note-icon">🎵</div>
+                    <p class="gift-label">Our Playlist</p>
+                </div>
+            </div>
+
+            <p class="hub-hint">Click any of these ↑</p>
+        </div>
+    </section>
+
+    <!-- ============ SCREEN 4: LOVE LETTER ============ -->
+    <section id="screen-4" class="screen sub-screen">
+        <button class="back-btn" data-back>← Back to menu</button>
+        <div class="letter-container">
+            <h1 class="cursive-heading">the girl who proved soulmates are real</h1>
+
+            <div class="scattered-polaroids">
+                <!-- 🔁 Replace with your own images -->
+                <div class="polaroid mini tilt-left"><img src="images/img3.jpg">
+                    <p>cutie</p>
+                </div>
+                <div class="polaroid mini tilt-right"><img src="images/img4.jpg">
+                    <p>forever</p>
+                </div>
+                <div class="polaroid mini tilt-left"><img src="images/img5.jpg">
+                    <p>my favorite</p>
+                </div>
+            </div>
+
+            <div class="envelope-stage">
+                <div class="big-envelope">
+                    <div class="big-env-back"></div>
+                    <div class="letter-paper">
+                        <h2 class="letter-greeting">My Dearest,</h2>
+                        <p>From the moment you came into my life, everything changed... Likeee..... shakho pe patte gaa
+                            rahe hai
+                            phholon mai bhawre gaa rahe.. deewani kirine gaa rahi hai.... ye panchi gaa rahe....
+                            oh bagiya mein do phoolon ki ho rahi hai guftagu.. jaise filmo mai hota hai... hooo raha hai
+                            hoobahooo.
+                            Tbh this is how I felt when I said I LOVEE YOUUUUUUUU.
+                        </p>
+                        <p>You are my safe place, my favorite person, and my best luck and my wife all at once. Every
+                            laugh we
+                            share, every silly conversation and all those mlojakkkkk, the clingy side of you — it all
+                            means the world to me.</p>
+                        <p>Thank you for being you. For your kindness, your patience, your beautiful heart, your
+                            pochunessss and that
+                            smile that still makes mine skip a beat and all those kissies which makes my day brighter
+                            and better.</p>
+                        <div class="bday-block">
+                            <h3>Happy Birthday,</h3>
+                            <h2>My Roshogolla 🎂💖</h2>
+                        </div>
+                        <p class="signoff">Yours, always.<br />— Bhondu ✨</p>
+                    </div>
+                    <div class="big-env-flap"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCREEN 5: PHOTO MEMORIES ============ -->
+    <section id="screen-5" class="screen sub-screen">
+        <button class="back-btn" data-back>← Back to menu</button>
+        <div class="gallery-container">
+            <h1 class="gallery-title">Best Moment! ⭐</h1>
+            <span class="deco-star">✦</span>
+            <span class="deco-kitty">🎀</span>
+
+            <div class="gallery-stage">
+                <button class="nav-arrow left" id="prevPhoto">‹</button>
+                <div class="gallery-track" id="galleryTrack">
+                    <!-- 🔁 Replace with your own photos -->
+                    <div class="polaroid gallery-item active"><img src="images/img6.jpg">
+                        <p>sweetubwetuu 💝</p>
+                    </div>
+                    <div class="polaroid gallery-item"><img src="images/img7.jpg">
+                        <p>pookiee 🎀</p>
+                    </div>
+                    <div class="polaroid gallery-item"><img src="images/img8.jpg">
+                        <p>sweetheart 💖</p>
+                    </div>
+                    <div class="polaroid gallery-item"><img src="images/img9.jpeg">
+                        <p>that smile 💕</p>
+                    </div>
+                </div>
+                <button class="nav-arrow right" id="nextPhoto">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCREEN 6: MUSIC PLAYER ============ -->
+    <section id="screen-6" class="screen sub-screen">
+        <button class="back-btn" data-back>← Back to menu</button>
+        <div class="music-container">
+            <h1 class="music-title">Our Song 🎶</h1>
+
+            <div class="cd-wrap">
+                <div class="cd" id="cd"
+                    style="background: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02597905f8f46dfc60f5a6d11f') center/cover;">
+                    <div class="cd-hole"></div>
+                </div>
+            </div>
+
+            <div class="track-info">
+                <p class="track-name">I See the Light</p>
+                <p class="track-artist">Mandy Moore & Zachary Levi</p>
+            </div>
+
+            <div class="player-controls">
+                <button class="play-btn" id="playBtn">▶</button>
+            </div>
+
+            <!-- Audio Player using Spotify Preview -->
+            <audio id="audioPlayer" src="https://p.scdn.co/mp3-preview/62da5563f89013cf2d2b7e45e894f8c93c5f9008"
+                preload="auto" loop style="display:none;"></audio>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
